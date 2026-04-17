@@ -5,6 +5,14 @@ export type TruckStatus = 'AT_CITY1' | 'IN_TRANSIT_TO_CITY2' | 'AT_CITY2' | 'IN_
 
 export type UserRole = 'OWNER' | 'STAFF' | 'CUSTOMER'
 
+export interface Contact {
+  id: string
+  name: string
+  phone: string
+  address: string
+  city: 'RAIPUR' | 'KHARIAR'
+}
+
 export interface Parcel {
   id: string
   trackingId: string
@@ -39,6 +47,7 @@ export interface AppState {
   parcels: Parcel[]
   trucks: Truck[]
   users: User[]
+  contacts: Contact[]
   currentUser: User | null
 }
 

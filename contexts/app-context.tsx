@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react'
-import type { AppState, Parcel, ParcelStatus, Truck, TruckStatus, User, UserRole } from '@/lib/types'
+import type { AppState, Parcel, ParcelStatus, Truck, TruckStatus, User, UserRole, Contact } from '@/lib/types'
 import { loadState, saveState, generateTrackingId, generateId } from '@/lib/store'
 
 interface AppContextType extends AppState {
@@ -9,8 +9,12 @@ interface AppContextType extends AppState {
   login: (role: UserRole, credential: string) => boolean
   logout: () => void
   
+  // Contacts
+  addContact: (contact: Omit<Contact, 'id'>) => Contact
+  
   // Parcels
   addParcel: (parcel: Omit<Parcel, 'id' | 'trackingId' | 'status' | 'truckId' | 'location' | 'createdAt' | 'updatedAt'>) => Parcel
+  addMultipleParcels: (parcelData: Omit<Parcel, 'id' | 'trackingId' | 'status' | 'truckId' | 'location' | 'createdAt' | 'updatedAt'>, count: number) => Parcel[]
   updateParcelStatus: (parcelId: string, status: ParcelStatus, truckId?: string | null) => void
   loadParcelsToTruck: (parcelIds: string[], truckId: string) => void
   unloadParcelsFromTruck: (parcelIds: string[]) => void
@@ -34,6 +38,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     parcels: [],
     trucks: [],
     users: [],
+    contacts: [],
     currentUser: null,
   }))
   const [isHydrated, setIsHydrated] = useState(false)
@@ -82,6 +87,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setState(prev => ({ ...prev, currentUser: null }))
   }, [])
 
+  // Contacts
+  const addContact = useCallback((contactData: Omit<Contact, 'id'>): Contact => {
+    const newContact: Contact = {
+      ...contactData,
+      id: generateId(),
+    }
+    
+    setState(prev => ({
+      ...prev,
+      contacts: [...prev.contacts, newContact],
+    }))
+    
+    return newContact
+  }, [])
+
   // Parcels
   const addParcel = useCallback((parcelData: Omit<Parcel, 'id' | 'trackingId' | 'status' | 'truckId' | 'location' | 'createdAt' | 'updatedAt'>): Parcel => {
     const now = new Date().toISOString()
@@ -103,6 +123,37 @@ export function AppProvider({ children }: { children: ReactNode }) {
     
     return newParcel
   }, [state.parcels])
+
+  const addMultipleParcels = useCallback((parcelData: Omit<Parcel, 'id' | 'trackingId' | 'status' | 'truckId' | 'location' | 'createdAt' | 'updatedAt'>, count: number): Parcel[] => {
+    const now = new Date().toISOString()
+    const newParcels: Parcel[] = []
+    
+    setState(prev => {
+      let currentParcels = prev.parcels
+      
+      for (let i = 0; i < count; i++) {
+        const newParcel: Parcel = {
+          ...parcelData,
+          id: generateId(),
+          trackingId: generateTrackingId(currentParcels),
+          status: 'RECEIVED',
+          truckId: null,
+          location: 'CITY1_GARAGE',
+          createdAt: now,
+          updatedAt: now,
+        }
+        newParcels.push(newParcel)
+        currentParcels = [...currentParcels, newParcel]
+      }
+      
+      return {
+        ...prev,
+        parcels: currentParcels,
+      }
+    })
+    
+    return newParcels
+  }, [])
 
   const updateParcelStatus = useCallback((parcelId: string, status: ParcelStatus, truckId?: string | null) => {
     setState(prev => ({
@@ -257,7 +308,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     ...state,
     login,
     logout,
+    addContact,
     addParcel,
+    addMultipleParcels,
     updateParcelStatus,
     loadParcelsToTruck,
     unloadParcelsFromTruck,

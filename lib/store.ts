@@ -1,4 +1,4 @@
-import type { AppState, Parcel, Truck, User } from './types'
+import type { AppState, Parcel, Truck, User, Contact } from './types'
 
 const STORAGE_KEY = 'parcel-tracker-app'
 
@@ -12,6 +12,25 @@ const defaultUsers: User[] = [
 const defaultTrucks: Truck[] = [
   { id: 'truck-1', name: 'Truck 1', status: 'AT_CITY1', currentLoad: [] },
   { id: 'truck-2', name: 'Truck 2', status: 'AT_CITY2', currentLoad: [] },
+]
+
+// Default contacts list
+const defaultContacts: Contact[] = [
+  // Raipur contacts (senders)
+  { id: 'contact-1', name: 'Ramesh', phone: '9876543210', address: 'Pandri, Raipur', city: 'RAIPUR' },
+  { id: 'contact-2', name: 'Raj Kumar', phone: '9823456789', address: 'Telibandha, Raipur', city: 'RAIPUR' },
+  { id: 'contact-3', name: 'Priya Singh', phone: '9812345678', address: 'Shankar Nagar, Raipur', city: 'RAIPUR' },
+  { id: 'contact-4', name: 'Vikram Patel', phone: '9834567890', address: 'Fafadih, Raipur', city: 'RAIPUR' },
+  { id: 'contact-5', name: 'Anita Reddy', phone: '9845678901', address: 'Samta Colony, Raipur', city: 'RAIPUR' },
+  { id: 'contact-6', name: 'Sanjay Rao', phone: '9856789012', address: 'Devendra Nagar, Raipur', city: 'RAIPUR' },
+  
+  // Khariar contacts (receivers)
+  { id: 'contact-7', name: 'Suresh', phone: '9876543211', address: 'Main Market, Khariar', city: 'KHARIAR' },
+  { id: 'contact-8', name: 'Amit Sharma', phone: '9867890123', address: 'Station Road, Khariar', city: 'KHARIAR' },
+  { id: 'contact-9', name: 'Neha Gupta', phone: '9878901234', address: 'Gandhi Chowk, Khariar', city: 'KHARIAR' },
+  { id: 'contact-10', name: 'Rohit Verma', phone: '9889012345', address: 'Industrial Area, Khariar', city: 'KHARIAR' },
+  { id: 'contact-11', name: 'Deepak Mishra', phone: '9890123456', address: 'Bus Stand Road, Khariar', city: 'KHARIAR' },
+  { id: 'contact-12', name: 'Kavita Das', phone: '9801234567', address: 'College Road, Khariar', city: 'KHARIAR' },
 ]
 
 // Generate sample parcels
@@ -99,6 +118,7 @@ const defaultState: AppState = {
   parcels: defaultParcels,
   trucks: initialTrucks,
   users: defaultUsers,
+  contacts: defaultContacts,
   currentUser: null,
 }
 
@@ -132,6 +152,7 @@ export function saveState(state: AppState): void {
       parcels: state.parcels,
       trucks: state.trucks,
       users: state.users,
+      contacts: state.contacts,
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave))
   } catch (error) {
