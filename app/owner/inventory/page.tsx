@@ -89,13 +89,13 @@ export default function OwnerInventoryPage() {
                 <Warehouse className="size-6 text-emerald-400" />
               </div>
               <div>
-                <CardTitle className="text-foreground">City 1 Garage</CardTitle>
+                <CardTitle className="text-foreground">Raipur Garage</CardTitle>
                 <CardDescription>{city1Parcels.length} parcels waiting</CardDescription>
               </div>
             </div>
           </CardHeader>
           <CardContent>
-            {renderParcelList(city1Parcels, 'No parcels in City 1 garage')}
+            {renderParcelList(city1Parcels, 'No parcels in Raipur garage')}
           </CardContent>
         </Card>
 
@@ -107,13 +107,13 @@ export default function OwnerInventoryPage() {
                 <Warehouse className="size-6 text-blue-400" />
               </div>
               <div>
-                <CardTitle className="text-foreground">City 2 Garage</CardTitle>
+                <CardTitle className="text-foreground">Khariar Garage</CardTitle>
                 <CardDescription>{city2Parcels.length} parcels for delivery</CardDescription>
               </div>
             </div>
           </CardHeader>
           <CardContent>
-            {renderParcelList(city2Parcels, 'No parcels in City 2 garage')}
+            {renderParcelList(city2Parcels, 'No parcels in Khariar garage')}
           </CardContent>
         </Card>
       </div>

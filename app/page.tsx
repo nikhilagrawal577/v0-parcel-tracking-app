@@ -53,7 +53,7 @@ export default function HomePage() {
             Track Your Parcels Across Cities
           </h2>
           <p className="text-muted-foreground text-lg text-pretty">
-            Monitor shipments from City 1 to City 2. Real-time tracking for owners, staff, and customers.
+            Monitor shipments from Raipur to Khariar. Real-time tracking for owners, staff, and customers.
           </p>
         </div>
 

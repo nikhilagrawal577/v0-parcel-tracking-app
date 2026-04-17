@@ -48,11 +48,11 @@ function generateSampleParcels(): Parcel[] {
   ]
 
   const destinations = [
-    'Shop 12, Main Market, City 2',
-    'Plot 45, Industrial Area, City 2',
-    'Unit 8, Commercial Complex, City 2',
-    'Store 23, Mall Road, City 2',
-    'Warehouse 7, Transport Nagar, City 2',
+    'Shop 12, Main Market, Khariar',
+    'Plot 45, Industrial Area, Khariar',
+    'Unit 8, Commercial Complex, Khariar',
+    'Store 23, Mall Road, Khariar',
+    'Warehouse 7, Transport Nagar, Khariar',
   ]
 
   for (let i = 0; i < statuses.length; i++) {

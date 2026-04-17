@@ -60,8 +60,14 @@ export const STATUS_COLORS: Record<ParcelStatus, string> = {
 }
 
 export const TRUCK_STATUS_LABELS: Record<TruckStatus, string> = {
-  AT_CITY1: 'At City 1',
-  IN_TRANSIT_TO_CITY2: 'En Route to City 2',
-  AT_CITY2: 'At City 2',
-  IN_TRANSIT_TO_CITY1: 'En Route to City 1',
+  AT_CITY1: 'At Raipur',
+  IN_TRANSIT_TO_CITY2: 'En Route to Khariar',
+  AT_CITY2: 'At Khariar',
+  IN_TRANSIT_TO_CITY1: 'En Route to Raipur',
 }
+
+// City names
+export const CITY_NAMES = {
+  CITY1: 'Raipur',
+  CITY2: 'Khariar',
+} as const

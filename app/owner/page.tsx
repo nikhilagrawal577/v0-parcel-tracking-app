@@ -156,9 +156,9 @@ export default function OwnerDashboard() {
                       ? 'bg-blue-500/20 text-blue-400'
                       : 'bg-amber-500/20 text-amber-400'
                   }`}>
-                    {truck.status === 'AT_CITY1' ? 'At City 1' : 
-                     truck.status === 'AT_CITY2' ? 'At City 2' : 
-                     truck.status === 'IN_TRANSIT_TO_CITY2' ? 'To City 2' : 'To City 1'}
+                    {truck.status === 'AT_CITY1' ? 'At Raipur' : 
+                     truck.status === 'AT_CITY2' ? 'At Khariar' : 
+                     truck.status === 'IN_TRANSIT_TO_CITY2' ? 'To Khariar' : 'To Raipur'}
                   </span>
                 </div>
                 <p className="text-sm text-muted-foreground">

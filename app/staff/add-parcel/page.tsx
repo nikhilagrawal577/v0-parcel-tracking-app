@@ -163,7 +163,7 @@ export default function AddParcelPage() {
                   <Label htmlFor="destination" className="text-foreground">Destination Address</Label>
                   <Input
                     id="destination"
-                    placeholder="Shop/Warehouse address in City 2"
+                    placeholder="Shop/Warehouse address in Khariar"
                     value={formData.destination}
                     onChange={handleChange('destination')}
                     className="bg-input border-border text-foreground"

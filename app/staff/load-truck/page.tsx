@@ -80,7 +80,7 @@ export default function LoadTruckPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Load Truck</h1>
-          <p className="text-muted-foreground">Select parcels from City 1 garage to load into truck</p>
+          <p className="text-muted-foreground">Select parcels from Raipur garage to load into truck</p>
         </div>
       </div>
 
@@ -103,7 +103,7 @@ export default function LoadTruckPage() {
                   </div>
                   <div>
                     <CardTitle className="text-base text-foreground">Parcels Ready to Load</CardTitle>
-                    <CardDescription>{receivedParcels.length} parcels in City 1 garage</CardDescription>
+                    <CardDescription>{receivedParcels.length} parcels in Raipur garage</CardDescription>
                   </div>
                 </div>
                 {receivedParcels.length > 0 && (
@@ -164,7 +164,7 @@ export default function LoadTruckPage() {
           <Card className="bg-card border-border">
             <CardHeader>
               <CardTitle className="text-base text-foreground">Load to Truck</CardTitle>
-              <CardDescription>Select a truck at City 1</CardDescription>
+              <CardDescription>Select a truck at Raipur</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <Select value={selectedTruck} onValueChange={setSelectedTruck}>
@@ -174,7 +174,7 @@ export default function LoadTruckPage() {
                 <SelectContent className="bg-popover border-border">
                   {availableTrucks.length === 0 ? (
                     <div className="p-2 text-sm text-muted-foreground text-center">
-                      No trucks at City 1
+                      No trucks at Raipur
                     </div>
                   ) : (
                     availableTrucks.map(truck => (
@@ -238,7 +238,7 @@ export default function LoadTruckPage() {
                       disabled={isLoading}
                       className="w-full border-border text-foreground"
                     >
-                      Start Trip to City 2
+                      Start Trip to Khariar
                     </Button>
                   )}
                 </div>
@@ -251,7 +251,7 @@ export default function LoadTruckPage() {
               <AlertCircle className="size-5 text-amber-500 mt-0.5" />
               <div>
                 <p className="font-medium text-amber-400">No trucks available</p>
-                <p className="text-sm text-muted-foreground">All trucks are in transit or at City 2</p>
+                <p className="text-sm text-muted-foreground">All trucks are in transit or at Khariar</p>
               </div>
             </div>
           )}

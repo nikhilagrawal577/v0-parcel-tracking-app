@@ -49,8 +49,8 @@ export default function OwnerTrucksPage() {
                       ? 'bg-blue-500/20 text-blue-400'
                       : 'bg-amber-500/20 text-amber-400'
                   }`}>
-                    {truck.status === 'AT_CITY1' ? 'City 1' : 
-                     truck.status === 'AT_CITY2' ? 'City 2' : 'In Transit'}
+                    {truck.status === 'AT_CITY1' ? 'Raipur' : 
+                     truck.status === 'AT_CITY2' ? 'Khariar' : 'In Transit'}
                   </span>
                 </div>
               </CardHeader>

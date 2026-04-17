@@ -55,7 +55,7 @@ export default function UnloadTruckPage() {
     await new Promise(resolve => setTimeout(resolve, 300))
     
     unloadParcelsFromTruck(Array.from(selectedParcels))
-    setSuccess(`${selectedParcels.size} parcels unloaded to City 2 garage`)
+    setSuccess(`${selectedParcels.size} parcels unloaded to Khariar garage`)
     setSelectedParcels(new Set())
     setIsLoading(false)
   }
@@ -88,7 +88,7 @@ export default function UnloadTruckPage() {
 
       <div>
         <h1 className="text-2xl font-bold text-foreground">Unload Truck</h1>
-        <p className="text-muted-foreground">Unload parcels from trucks at City 2</p>
+        <p className="text-muted-foreground">Unload parcels from trucks at Khariar</p>
       </div>
 
       {success && (
@@ -110,7 +110,7 @@ export default function UnloadTruckPage() {
                   </div>
                   <div>
                     <CardTitle className="text-base text-foreground">Select Truck to Unload</CardTitle>
-                    <CardDescription>Choose a truck at City 2</CardDescription>
+                    <CardDescription>Choose a truck at Khariar</CardDescription>
                   </div>
                 </div>
               </div>
@@ -124,12 +124,12 @@ export default function UnloadTruckPage() {
                 }}
               >
                 <SelectTrigger className="bg-input border-border text-foreground">
-                  <SelectValue placeholder="Select truck at City 2" />
+                  <SelectValue placeholder="Select truck at Khariar" />
                 </SelectTrigger>
                 <SelectContent className="bg-popover border-border">
                   {availableTrucks.length === 0 ? (
                     <div className="p-2 text-sm text-muted-foreground text-center">
-                      No trucks at City 2
+No trucks at Khariar
                     </div>
                   ) : (
                     availableTrucks.map(truck => (
@@ -206,7 +206,7 @@ export default function UnloadTruckPage() {
           <Card className="bg-card border-border">
             <CardHeader>
               <CardTitle className="text-base text-foreground">Unload Parcels</CardTitle>
-              <CardDescription>Move parcels to City 2 garage</CardDescription>
+              <CardDescription>Move parcels to Khariar garage</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {selectedParcels.size > 0 && (
@@ -263,7 +263,7 @@ export default function UnloadTruckPage() {
                       disabled={isLoading}
                       className="w-full border-border text-foreground"
                     >
-                      Return to City 1
+                      Return to Raipur
                     </Button>
                   )}
                   
@@ -276,7 +276,7 @@ export default function UnloadTruckPage() {
                       disabled={isLoading}
                       className="w-full border-border text-foreground"
                     >
-                      Arrive at City 2
+                      Arrive at Khariar
                     </Button>
                   )}
                   {truck.status === 'IN_TRANSIT_TO_CITY1' && (
@@ -287,7 +287,7 @@ export default function UnloadTruckPage() {
                       disabled={isLoading}
                       className="w-full border-border text-foreground"
                     >
-                      Arrive at City 1
+                      Arrive at Raipur
                     </Button>
                   )}
                 </div>
@@ -299,7 +299,7 @@ export default function UnloadTruckPage() {
             <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg flex items-start gap-3">
               <AlertCircle className="size-5 text-amber-500 mt-0.5" />
               <div>
-                <p className="font-medium text-amber-400">No trucks at City 2</p>
+                <p className="font-medium text-amber-400">No trucks at Khariar</p>
                 <p className="text-sm text-muted-foreground">Wait for trucks to arrive</p>
               </div>
             </div>

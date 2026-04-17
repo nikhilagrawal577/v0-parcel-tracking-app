@@ -135,8 +135,8 @@ export default function OwnerParcelsPage() {
                       </td>
                       <td className="py-3 px-4">
                         <span className="text-sm text-muted-foreground">
-                          {parcel.location === 'CITY1_GARAGE' ? 'City 1 Garage' :
-                           parcel.location === 'CITY2_GARAGE' ? 'City 2 Garage' :
+                          {parcel.location === 'CITY1_GARAGE' ? 'Raipur Garage' :
+                           parcel.location === 'CITY2_GARAGE' ? 'Khariar Garage' :
                            parcel.location === 'TRUCK' ? (parcel.truckId === 'truck-1' ? 'Truck 1' : 'Truck 2') :
                            'Delivered'}
                         </span>

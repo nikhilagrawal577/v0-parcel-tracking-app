@@ -90,7 +90,7 @@ export default function DeliverPage() {
                   </div>
                   <div>
                     <CardTitle className="text-base text-foreground">Ready for Delivery</CardTitle>
-                    <CardDescription>{unloadedParcels.length} parcels in City 2 garage</CardDescription>
+                    <CardDescription>{unloadedParcels.length} parcels in Khariar garage</CardDescription>
                   </div>
                 </div>
                 {unloadedParcels.length > 0 && (
